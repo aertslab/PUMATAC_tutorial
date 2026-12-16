@@ -1,0 +1,4 @@
+sample_name	technology	fastq_PE1_path	fastq_barcode_path	fastq_PE2_path
+BIO_ddseq_4	biorad	PUMATAC_example_fastq/BIO_ddseq_4__R1.LIBDS.fastq.gz		PUMATAC_example_fastq/BIO_ddseq_4__R2.LIBDS.fastq.gz
+EPF_hydrop_1	hydrop_2x384	PUMATAC_example_fastq/EPF_hydrop_1__R1.LIBDS.fastq.gz	PUMATAC_example_fastq/EPF_hydrop_1__barcode.fastq.gz	PUMATAC_example_fastq/EPF_hydrop_1__R3.LIBDS.fastq.gz
+VIB_10xv2_1	atac_revcomp	PUMATAC_example_fastq/VIB_10xv2_1__R1.LIBDS.fastq.gz	PUMATAC_example_fastq/VIB_10xv2_1__R2.LIBDS.fastq.gz	PUMATAC_example_fastq/VIB_10xv2_1__R3.LIBDS.fastq.gz
