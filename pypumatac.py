@@ -1233,14 +1233,10 @@ def get_weighted_averages(sample_name, dir="."):
 def scrape_mapping_stats(pumatac_output_dir,cr_output_dir, selected_barcodes_path_dict, pipeline_dict, verbose):
     df_stats = pd.DataFrame(index=pd.Index(pipeline_dict.keys()))
     for sample, pipeline in pipeline_dict.items():
-        try:
-            df = load_file(selected_barcodes_path_dict[sample], "\t")
-            df_stats.loc[sample, "sample_id"] = sample
-            df_stats.loc[sample, "n_cells"] = len(df)
-        except:
-            print(
-                f"{sample} bc_passing_filters_otsu.txt not found!"
-            )
+        with open(selected_barcodes_path_dict[sample], "rb") as stream:
+            selected_barcodes = pickle.load(stream)
+        df_stats.loc[sample, "sample_id"] = sample
+        df_stats.loc[sample, "n_cells"] = len(selected_barcodes)
 
         if pipeline == "PUMATAC":
             # bc stats
@@ -1248,7 +1244,7 @@ def scrape_mapping_stats(pumatac_output_dir,cr_output_dir, selected_barcodes_pat
                 f"{pumatac_output_dir}/data/reports/barcode/{sample}*.corrected.bc_stats.log"
             )
             df_total = collect_and_sum_barcode_stats(files)
-            if df is not None:
+            if not df_total.empty:
                 nreads = df_total.at["nbr_reads:", "total"]
                 try:
                     nbarcodes_total = df_total.at[
